@@ -4778,6 +4778,8 @@ Message / Special Requests: ${specialRequests}`;
       const todayIso = getLocalIsoDate(0);
       const tomorrowIso = getLocalIsoDate(1);
       const query = (opSearchInput ? opSearchInput.value : '').toLowerCase().trim();
+      const queryNoSpace = query.replace(/\s+/g, '');
+      const queryCompact = query.replace(/[\s\-().]+/g, '');
       const dateVal = opFilterDate ? opFilterDate.value : '';
       const monthVal = opFilterMonth ? opFilterMonth.value : '';
       const sortVal = opSortOrder ? opSortOrder.value : 'date_asc';
@@ -4800,9 +4802,15 @@ Message / Special Requests: ${specialRequests}`;
           const hay = [
             item.tourDate, item.bookingAddress, item.phone, item.country,
             item.name, item.tourPackage, item.jenisTur, item.detail,
-            item.guide, item.ket
+            item.guide, item.driver, item.ket
           ].join(' ').toLowerCase();
-          if (!hay.includes(query)) return false;
+          const hayNoSpace = hay.replace(/\s+/g, '');
+          const hayCompact = hay.replace(/[\s\-().]+/g, '');
+          if (
+            !hay.includes(query) &&
+            !(queryNoSpace && hayNoSpace.includes(queryNoSpace)) &&
+            !(queryCompact && hayCompact.includes(queryCompact))
+          ) return false;
         }
         return true;
       });
