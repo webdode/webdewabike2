@@ -185,6 +185,13 @@ function applyOpDetailColor_(opSheet, rowNum, hexColor) {
   }
 }
 
+function formatSheetPhoneText_(val) {
+  var s = String(val === undefined || val === null ? "" : val).trim();
+  if (!s) return "";
+  if (s.charAt(0) === "'") return s;
+  return (/^[+=@-]/.test(s)) ? ("'" + s) : s;
+}
+
 function addOpBooking_(p) {
   var opSheet = getOperationalSheet_();
   var ts = p.timestamp || Utilities.formatDate(new Date(), "Asia/Makassar", "dd/MM/yyyy HH:mm:ss");
@@ -192,7 +199,7 @@ function addOpBooking_(p) {
     p.tourDate || "",
     ts,
     p.bookingAddress || "",
-    p.phone || "",
+    formatSheetPhoneText_(p.phone),
     p.country || "",
     p.name || "",
     p.tourPackage || "",
@@ -215,6 +222,7 @@ function addOpBooking_(p) {
   ];
   opSheet.appendRow(rowVals);
   var newRow = opSheet.getLastRow();
+  opSheet.getRange(newRow, 4).setNumberFormat("@");
   if (p.rowColor) {
     applyOpRowColor_(opSheet, newRow, p.rowColor);
   }
@@ -258,7 +266,13 @@ function updateOpBooking_(p) {
     var key = fieldMap[i][0];
     var col = fieldMap[i][1];
     if (p[key] !== undefined) {
-      opSheet.getRange(row, col).setValue(p[key]);
+      if (key === "phone") {
+        var phoneCell = opSheet.getRange(row, col);
+        phoneCell.setNumberFormat("@");
+        phoneCell.setValue(formatSheetPhoneText_(p[key]));
+      } else {
+        opSheet.getRange(row, col).setValue(p[key]);
+      }
     }
   }
   if (p.rowColor !== undefined) {

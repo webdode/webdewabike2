@@ -5029,6 +5029,12 @@ Message / Special Requests: ${specialRequests}`;
       if (netEl) netEl.textContent = formatRupiahAlways(sumTotal);
     }
 
+    function safeSheetPhone(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      return (/^[+=@]/.test(s) || s.startsWith('-')) ? `'${s}` : s;
+    }
+
     // Add Operational Booking Submit (Google Form Replica)
     if (opAddForm) {
       let isOpAddSubmitting = false;
@@ -5077,7 +5083,7 @@ Message / Special Requests: ${specialRequests}`;
             noEmail: 'true',
             tourDate,
             bookingAddress,
-            phone,
+            phone: safeSheetPhone(phone),
             country,
             name,
             tourPackage,
@@ -5410,7 +5416,7 @@ Message / Special Requests: ${specialRequests}`;
             noEmail: 'true',
             row: rowNumber
           });
-          params.set(field, newVal);
+          params.set(field, field === 'phone' ? safeSheetPhone(newVal) : newVal);
           const res = await fetchJSONP(`${APPS_SCRIPT_URL}?${params.toString()}`, callbackName);
           if (res && res.status === 'success') {
             showToast(`${fieldLabels[field] || field} baris #${rowNumber} disimpan!`);
@@ -6485,7 +6491,7 @@ Message / Special Requests: ${specialRequests}`;
           jam: document.getElementById('opEditJam').value,
           name: document.getElementById('opEditName').value.trim(),
           country: document.getElementById('opEditCountry').value.trim(),
-          phone: document.getElementById('opEditPhone').value.trim(),
+          phone: safeSheetPhone(document.getElementById('opEditPhone').value.trim()),
           bookingAddress: document.getElementById('opEditBookingAddress').value.trim(),
           tourPackage: document.getElementById('opEditTourPackage').value.trim(),
           jenisTur: document.getElementById('opEditJenisTur').value,
