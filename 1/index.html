@@ -4392,7 +4392,20 @@ Message / Special Requests: ${specialRequests}`;
     if (opCardTomorrow) opCardTomorrow.addEventListener('click', () => setOpFilter('tomorrow'));
     if (opCardAll) opCardAll.addEventListener('click', () => setOpFilter('all'));
 
-    if (opSearchInput) opSearchInput.addEventListener('input', () => { opCurrentPage = 1; renderOpTable(); });
+    if (opSearchInput) {
+      opSearchInput.addEventListener('input', () => {
+        if (opSearchInput.value.trim() !== '') {
+          if (opFilterDate) opFilterDate.value = '';
+          if (opFilterMonth) opFilterMonth.value = '';
+          currentOpFilter = 'all';
+          document.querySelectorAll('.op-pill-btn[data-op-filter]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.opFilter === 'all');
+          });
+        }
+        opCurrentPage = 1;
+        renderOpTable();
+      });
+    }
     if (opSortOrder) opSortOrder.addEventListener('change', () => { opCurrentPage = 1; renderOpTable(); });
     if (opFilterDate) {
       opFilterDate.addEventListener('change', () => {
