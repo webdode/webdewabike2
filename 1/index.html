@@ -2562,8 +2562,11 @@
                 <input type="date" id="opInputTourDate" required>
               </div>
               <div class="form-group">
-                <label for="opInputJam">Jam</label>
-                <input type="time" id="opInputJam" value="08:30">
+                <label for="opInputJam">Jam <span style="font-weight: 400; color: var(--text-muted);">(Opsional)</span></label>
+                <div style="display: flex; gap: 0.4rem; align-items: center;">
+                  <input type="time" id="opInputJam" value="" style="flex: 1; min-width: 0;">
+                  <button type="button" class="btn btn-outline" onclick="document.getElementById('opInputJam').value='';" title="Kosongkan Jam" style="padding: 0.48rem 0.65rem; font-size: 0.78rem; flex-shrink: 0;">Kosongkan</button>
+                </div>
               </div>
               <div class="form-group">
                 <label for="opInputName">Name *</label>
@@ -5312,7 +5315,7 @@ Message / Special Requests: ${specialRequests}`;
             showToast('Jadwal operasional berhasil disimpan ke Google Sheets!');
             opAddForm.reset();
             document.getElementById('opInputTourDate').value = getLocalIsoDate(1);
-            document.getElementById('opInputJam').value = '08:30';
+            document.getElementById('opInputJam').value = '';
             if (opInputColor) opInputColor.value = '#ffffff';
             await loadOpBookings();
           } else {
