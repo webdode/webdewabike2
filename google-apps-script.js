@@ -363,8 +363,12 @@ function saveNotaToDrive_(data) {
   var folders = DriveApp.getFoldersByName(folderName);
   var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
   var bytes = Utilities.base64Decode(data.base64);
-  var mimeType = data.mimeType || "application/pdf";
-  var fileName = data.fileName || ("Nota_" + Utilities.formatDate(new Date(), "Asia/Makassar", "yyyyMMdd_HHmmss") + ".pdf");
+  var mimeType = data.mimeType || "image/png";
+  var fileName = data.fileName || ("Nota_" + Utilities.formatDate(new Date(), "Asia/Makassar", "yyyyMMdd_HHmmss") + ".png");
+  var existing = folder.getFilesByName(fileName);
+  while (existing.hasNext()) {
+    existing.next().setTrashed(true);
+  }
   var blob = Utilities.newBlob(bytes, mimeType, fileName);
   var file = folder.createFile(blob);
   return {
