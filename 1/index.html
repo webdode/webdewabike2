@@ -5010,8 +5010,14 @@ Message / Special Requests: ${specialRequests}`;
 
     // Add Operational Booking Submit (Google Form Replica)
     if (opAddForm) {
+      let isOpAddSubmitting = false;
+      let lastOpAddFingerprint = '';
+      let lastOpAddAt = 0;
+
       opAddForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (isOpAddSubmitting) return;
+
         const btnSubmit = document.getElementById('btnSubmitOpForm');
         const isoDate = document.getElementById('opInputTourDate').value;
         const tourDate = formatIsoToDmy(isoDate);
@@ -5031,11 +5037,20 @@ Message / Special Requests: ${specialRequests}`;
         const jenisRadio = document.querySelector('input[name="opJenisTur"]:checked');
         const jenisTur = jenisRadio ? jenisRadio.value : 'Private';
 
-        btnSubmit.disabled = true;
-        btnSubmit.innerHTML = '<i class="fas fa-circle-notch spinner"></i> Menyimpan...';
+        const fingerprint = JSON.stringify([tourDate, jam, name, country, phone, bookingAddress, tourPackage, jenisTur, detail]);
+        if (fingerprint === lastOpAddFingerprint && Date.now() - lastOpAddAt < 10000) {
+          showToast('Data ini baru saja disimpan.', 'warning');
+          return;
+        }
+
+        isOpAddSubmitting = true;
+        if (btnSubmit) {
+          btnSubmit.disabled = true;
+          btnSubmit.innerHTML = '<i class="fas fa-circle-notch spinner"></i> Menyimpan...';
+        }
 
         try {
-          const callbackName = 'cb_op_add_' + Date.now();
+          const callbackName = 'cb_op_add_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
           const params = new URLSearchParams({
             action: 'addOpBooking',
             noEmail: 'true',
@@ -5053,6 +5068,8 @@ Message / Special Requests: ${specialRequests}`;
 
           const res = await fetchJSONP(`${APPS_SCRIPT_URL}?${params.toString()}`, callbackName);
           if (res && res.status === 'success') {
+            lastOpAddFingerprint = fingerprint;
+            lastOpAddAt = Date.now();
             showToast('Jadwal operasional berhasil disimpan ke Google Sheets!');
             opAddForm.reset();
             document.getElementById('opInputTourDate').value = getLocalIsoDate(1);
@@ -5065,8 +5082,11 @@ Message / Special Requests: ${specialRequests}`;
         } catch (err) {
           alert('Gagal menyimpan ke Google Sheets: ' + err.message);
         } finally {
-          btnSubmit.disabled = false;
-          btnSubmit.innerHTML = '<i class="fas fa-plus-circle"></i> <span>Simpan ke Jadwal Operasional</span>';
+          isOpAddSubmitting = false;
+          if (btnSubmit) {
+            btnSubmit.disabled = false;
+            btnSubmit.innerHTML = '<i class="fas fa-plus-circle"></i> <span>Simpan ke Jadwal</span>';
+          }
         }
       });
     }
