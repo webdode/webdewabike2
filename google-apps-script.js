@@ -831,7 +831,7 @@ function doPost(e) {
     var adminHtmlBody = 
       '<div style="font-family: Arial, sans-serif; max-width: 620px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">' +
         '<div style="background-color: ' + theme.headerBg + '; color: #ffffff; padding: 22px; text-align: center;">' +
-          '<h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.5px;">DEWA BIKE TOUR BALI</h2>' +
+          '<h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.5px;">DEWA BIKE TOUR</h2>' +
           '<p style="margin: 6px 0 0 0; font-size: 13px; opacity: 0.9;">Reservasi Baru Masuk Melalui Website (' + method + ')</p>' +
         '</div>' +
         '<div style="padding: 24px 20px; background-color: #ffffff;">' +
@@ -860,7 +860,7 @@ function doPost(e) {
       '</div>';
 
     var adminPlainBody = 
-      "RESERVASI BARU - DEWA BIKE TOUR BALI\n" +
+      "RESERVASI BARU - DEWA BIKE TOUR\n" +
       "==================================================\n" +
       "Lead Guest Name     : " + guestName + "\n" +
       "Tour Package        : " + tourName + "\n" +
@@ -897,12 +897,12 @@ function doPost(e) {
       var guestHtmlBody = 
         '<div style="font-family: Arial, sans-serif; max-width: 620px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">' +
           '<div style="background-color: ' + theme.headerBg + '; color: #ffffff; padding: 24px; text-align: center;">' +
-            '<h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.5px;">DEWA BIKE TOUR BALI</h2>' +
+            '<h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.5px;">DEWA BIKE TOUR</h2>' +
             '<p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.95;">Thank you for your booking request!</p>' +
           '</div>' +
           '<div style="padding: 26px 22px; background-color: #ffffff; color: #333333; line-height: 1.6;">' +
             '<p style="margin-top: 0; font-size: 15px;">Dear <strong>' + guestName + '</strong>,</p>' +
-            '<p style="font-size: 14px; color: #444;">We are delighted to receive your booking request with <strong>Dewa Bike Tour Bali</strong>. Here is a copy of your reservation details:</p>' +
+            '<p style="font-size: 14px; color: #444;">We are delighted to receive your booking request with <strong>Dewa Bike Tour</strong>. Here is a copy of your reservation details:</p>' +
             '<div style="background-color: ' + theme.softBg + '; border: 1.5px solid #e2e8f0; border-radius: 6px; padding: 18px; margin: 18px 0;">' +
               '<table style="width: 100%; border-collapse: collapse; font-size: 14px;">' +
                 '<tr style="border-bottom: 1px solid #e9ecef;"><td style="padding: 8px 0; color: #666; width: 42%;">Lead Guest Name:</td><td style="padding: 8px 0; font-weight: bold; color: #222;">' + guestName + '</td></tr>' +
@@ -928,18 +928,18 @@ function doPost(e) {
               '<li><strong>Email:</strong> <a href="mailto:dewabiketour@gmail.com" style="color: ' + theme.accentColor + ';">dewabiketour@gmail.com</a></li>' +
               '<li><strong>Website:</strong> <a href="https://www.dewabike.com" style="color: ' + theme.accentColor + ';">https://www.dewabike.com</a></li>' +
             '</ul>' +
-            '<p style="margin-top: 22px; font-size: 14px; color: #333;">Warm regards,<br><strong>Dewa Bike Tour Bali Team</strong></p>' +
+            '<p style="margin-top: 22px; font-size: 14px; color: #333;">Warm regards,<br><strong>Dewa Bike Tour Team</strong></p>' +
           '</div>' +
           '<div style="background-color: #f4f6f5; color: #777; padding: 14px; text-align: center; font-size: 12px;">' +
-            'Dewa Bike Tour Bali • Ubud, Gianyar, Bali • info@dewabike.com' +
+            'Dewa Bike Tour • Ubud, Gianyar, Bali • info@dewabike.com' +
           '</div>' +
         '</div>';
 
       var guestPlainBody = 
-        "DEWA BIKE TOUR BALI - BOOKING CONFIRMATION\n" +
+        "DEWA BIKE TOUR - BOOKING CONFIRMATION\n" +
         "==================================================\n" +
         "Dear " + guestName + ",\n\n" +
-        "Thank you for booking with Dewa Bike Tour Bali! Here are your reservation details:\n\n" +
+        "Thank you for booking with Dewa Bike Tour! Here are your reservation details:\n\n" +
         "- Lead Guest Name     : " + guestName + "\n" +
         "- Tour Package        : " + tourName + "\n" +
         "- Total Guests        : " + totalGuestsClean + "\n" +
