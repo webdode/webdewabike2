@@ -2113,7 +2113,7 @@
       }
       .op-filter-pills::-webkit-scrollbar { display: none; }
       .op-pill-btn { flex: 0 0 auto; padding: 0.52rem 0.88rem; font-size: 0.9rem; }
-      #opFilterDate, #opFilterMonth { width: 100%; min-width: 0; flex: 1 1 0; font-size: 13px; padding: 0.42rem 0.3rem !important; }
+      #opFilterDate, #opFilterMonth, #btnOpMonthPicker { width: 100%; min-width: 0; flex: 1 1 0; font-size: 13px; padding: 0.42rem 0.3rem !important; }
       #btnClearOpMonth { order: 7; width: 100%; justify-content: center; font-size: 0.88rem !important; padding: 0.52rem 0.8rem !important; }
       #btnToggleOlderYears { flex: 0 0 auto; justify-content: center; font-size: 0.88rem !important; padding: 0.52rem 0.8rem !important; }
       #opSortOrder, .select-filter { width: 100%; max-width: 100%; font-size: 0.95rem; padding: 0.58rem 0.75rem; }
@@ -2376,8 +2376,12 @@
                 <input type="date" id="opFilterDate" class="select-filter" style="padding: 0.42rem 0.65rem;" title="Cari booking pada tanggal tertentu">
               </div>
               <div class="op-dm-field" style="display: flex; gap: 0.4rem; align-items: center;">
-                <label for="opFilterMonth" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Bulan:</label>
-                <input type="month" id="opFilterMonth" class="select-filter" style="padding: 0.42rem 0.65rem;" title="Cari booking pada bulan dan tahun tertentu">
+                <label for="btnOpMonthPicker" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Bulan:</label>
+                <input type="hidden" id="opFilterMonth" value="">
+                <button type="button" id="btnOpMonthPicker" class="select-filter" style="padding: 0.42rem 0.65rem; min-width: 135px; text-align: left; display: inline-flex; align-items: center; justify-content: space-between; gap: 0.45rem; cursor: pointer; background: #fff;" title="Cari booking pada bulan dan tahun tertentu">
+                  <span id="opMonthPickerText" style="color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Pilih Bulan</span>
+                  <i class="fas fa-calendar-alt" style="font-size: 0.78rem; color: var(--text-muted); flex-shrink: 0;"></i>
+                </button>
               </div>
             </div>
             <button type="button" class="btn btn-outline" id="btnClearOpMonth" style="padding: 0.42rem 0.7rem; font-size: 0.78rem;">Semua Tanggal / Bulan</button>
@@ -3206,6 +3210,28 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Month & Year Picker Modal -->
+  <div class="modal-backdrop" id="opMonthPickerModal">
+    <div class="modal-content-card" style="max-width: 360px;">
+      <div class="modal-head">
+        <h3><i class="fas fa-calendar-alt" style="color: var(--primary);"></i> Pilih Bulan &amp; Tahun</h3>
+        <button type="button" class="modal-close" id="btnCloseOpMonthModal" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.45rem 0.6rem;">
+          <button type="button" class="btn btn-outline" id="btnOpMonthPrevYear" style="padding: 0.35rem 0.7rem;" aria-label="Tahun sebelumnya"><i class="fas fa-chevron-left"></i></button>
+          <strong id="opMonthPickerYear" style="font-size: 1.05rem; color: var(--dark);">2026</strong>
+          <button type="button" class="btn btn-outline" id="btnOpMonthNextYear" style="padding: 0.35rem 0.7rem;" aria-label="Tahun berikutnya"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div id="opMonthPickerGrid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem;"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" id="btnOpMonthClearInModal">Semua Bulan</button>
+        <button type="button" class="btn btn-primary" id="btnOpMonthCloseInModal">Tutup</button>
+      </div>
     </div>
   </div>
 
@@ -4516,15 +4542,107 @@ Message / Special Requests: ${specialRequests}`;
     if (opCardTomorrow) opCardTomorrow.addEventListener('click', () => setOpFilter('tomorrow'));
     if (opCardAll) opCardAll.addEventListener('click', () => setOpFilter('all'));
 
+    function resetOpFilterToAllPill() {
+      currentOpFilter = 'all';
+      document.querySelectorAll('.op-pill-btn[data-op-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.opFilter === 'all');
+      });
+    }
+
+    const OP_MONTH_NAMES_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+    const OP_MONTH_NAMES_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const btnOpMonthPicker = document.getElementById('btnOpMonthPicker');
+    const opMonthPickerText = document.getElementById('opMonthPickerText');
+    const opMonthPickerModal = document.getElementById('opMonthPickerModal');
+    const opMonthPickerYearEl = document.getElementById('opMonthPickerYear');
+    const opMonthPickerGrid = document.getElementById('opMonthPickerGrid');
+    const btnOpMonthPrevYear = document.getElementById('btnOpMonthPrevYear');
+    const btnOpMonthNextYear = document.getElementById('btnOpMonthNextYear');
+    const btnOpMonthClearInModal = document.getElementById('btnOpMonthClearInModal');
+    const btnOpMonthCloseInModal = document.getElementById('btnOpMonthCloseInModal');
+    const btnCloseOpMonthModal = document.getElementById('btnCloseOpMonthModal');
+    let opPickerYear = new Date().getFullYear();
+
+    function syncOpMonthPickerLabel() {
+      if (!opMonthPickerText) return;
+      const val = opFilterMonth ? String(opFilterMonth.value || '').trim() : '';
+      const m = val.match(/^(\d{4})-(\d{2})$/);
+      if (m) {
+        const idx = parseInt(m[2], 10) - 1;
+        opMonthPickerText.textContent = `${OP_MONTH_NAMES_SHORT[idx] || m[2]} ${m[1]}`;
+        opMonthPickerText.style.color = 'var(--dark)';
+        opMonthPickerText.style.fontWeight = '600';
+      } else {
+        opMonthPickerText.textContent = 'Pilih Bulan';
+        opMonthPickerText.style.color = 'var(--text-muted)';
+        opMonthPickerText.style.fontWeight = '';
+      }
+    }
+
+    function closeOpMonthPickerModal() {
+      if (opMonthPickerModal) opMonthPickerModal.classList.remove('active');
+      unlockBodyScroll();
+    }
+
+    function renderOpMonthPickerGrid() {
+      if (!opMonthPickerGrid || !opMonthPickerYearEl) return;
+      opMonthPickerYearEl.textContent = String(opPickerYear);
+      const selected = opFilterMonth ? String(opFilterMonth.value || '').trim() : '';
+      opMonthPickerGrid.innerHTML = OP_MONTH_NAMES_FULL.map((name, idx) => {
+        const mm = String(idx + 1).padStart(2, '0');
+        const ym = `${opPickerYear}-${mm}`;
+        const isSel = selected === ym;
+        return `<button type="button" class="btn ${isSel ? 'btn-primary' : 'btn-outline'}" data-ym="${ym}" style="justify-content: center; padding: 0.55rem 0.35rem; font-size: 0.82rem;">${name}</button>`;
+      }).join('');
+      opMonthPickerGrid.querySelectorAll('button[data-ym]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (opFilterMonth) opFilterMonth.value = btn.dataset.ym;
+          if (opFilterDate) opFilterDate.value = '';
+          syncOpMonthPickerLabel();
+          resetOpFilterToAllPill();
+          opCurrentPage = 1;
+          closeOpMonthPickerModal();
+          renderOpTable();
+        });
+      });
+    }
+
+    if (btnOpMonthPicker && opMonthPickerModal) {
+      btnOpMonthPicker.addEventListener('click', () => {
+        const val = opFilterMonth ? String(opFilterMonth.value || '').trim() : '';
+        const m = val.match(/^(\d{4})-(\d{2})$/);
+        opPickerYear = m ? parseInt(m[1], 10) : new Date().getFullYear();
+        renderOpMonthPickerGrid();
+        opMonthPickerModal.classList.add('active');
+        lockBodyScroll();
+      });
+    }
+    if (btnOpMonthPrevYear) btnOpMonthPrevYear.addEventListener('click', () => { opPickerYear--; renderOpMonthPickerGrid(); });
+    if (btnOpMonthNextYear) btnOpMonthNextYear.addEventListener('click', () => { opPickerYear++; renderOpMonthPickerGrid(); });
+    if (btnCloseOpMonthModal) btnCloseOpMonthModal.addEventListener('click', closeOpMonthPickerModal);
+    if (btnOpMonthCloseInModal) btnOpMonthCloseInModal.addEventListener('click', closeOpMonthPickerModal);
+    if (btnOpMonthClearInModal) {
+      btnOpMonthClearInModal.addEventListener('click', () => {
+        if (opFilterMonth) opFilterMonth.value = '';
+        syncOpMonthPickerLabel();
+        opCurrentPage = 1;
+        closeOpMonthPickerModal();
+        renderOpTable();
+      });
+    }
+    if (opMonthPickerModal) {
+      opMonthPickerModal.addEventListener('click', (e) => {
+        if (e.target === opMonthPickerModal) closeOpMonthPickerModal();
+      });
+    }
+
     if (opSearchInput) {
       opSearchInput.addEventListener('input', () => {
         if (opSearchInput.value.trim() !== '') {
           if (opFilterDate) opFilterDate.value = '';
           if (opFilterMonth) opFilterMonth.value = '';
-          currentOpFilter = 'all';
-          document.querySelectorAll('.op-pill-btn[data-op-filter]').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.opFilter === 'all');
-          });
+          syncOpMonthPickerLabel();
+          resetOpFilterToAllPill();
         }
         opCurrentPage = 1;
         renderOpTable();
@@ -4533,14 +4651,22 @@ Message / Special Requests: ${specialRequests}`;
     if (opSortOrder) opSortOrder.addEventListener('change', () => { opCurrentPage = 1; renderOpTable(); });
     if (opFilterDate) {
       opFilterDate.addEventListener('change', () => {
-        if (opFilterDate.value && opFilterMonth) opFilterMonth.value = '';
+        if (opFilterDate.value) {
+          if (opFilterMonth) opFilterMonth.value = '';
+          syncOpMonthPickerLabel();
+          resetOpFilterToAllPill();
+        }
         opCurrentPage = 1;
         renderOpTable();
       });
     }
     if (opFilterMonth) {
       opFilterMonth.addEventListener('change', () => {
-        if (opFilterMonth.value && opFilterDate) opFilterDate.value = '';
+        if (opFilterMonth.value) {
+          if (opFilterDate) opFilterDate.value = '';
+          resetOpFilterToAllPill();
+        }
+        syncOpMonthPickerLabel();
         opCurrentPage = 1;
         renderOpTable();
       });
@@ -4549,6 +4675,7 @@ Message / Special Requests: ${specialRequests}`;
       btnClearOpMonth.addEventListener('click', () => {
         if (opFilterDate) opFilterDate.value = '';
         if (opFilterMonth) opFilterMonth.value = '';
+        syncOpMonthPickerLabel();
         opCurrentPage = 1;
         renderOpTable();
       });
@@ -6130,13 +6257,11 @@ Message / Special Requests: ${specialRequests}`;
       let tr = document.getElementById('op-row-' + targetRow);
       if (!tr) {
         // Reset filter agar baris booking pasti tampil di tabel Jadwal
-        currentOpFilter = 'all';
-        document.querySelectorAll('.op-filter-pill').forEach(p => {
-          p.classList.toggle('active', p.dataset.filter === 'all');
-        });
+        resetOpFilterToAllPill();
         if (opSearchInput) opSearchInput.value = '';
         if (opFilterDate) opFilterDate.value = '';
         if (opFilterMonth) opFilterMonth.value = '';
+        syncOpMonthPickerLabel();
         const iso = parseOpDateToIso(item.tourDate);
         if (iso && iso < currentYearPrefix) opShowOlderYears = true;
         renderOpTable();
