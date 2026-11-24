@@ -4603,7 +4603,10 @@ Message / Special Requests: ${specialRequests}`;
     ]);
 
     function detectCountryFromPhone(phoneVal) {
-      let s = String(phoneVal || '').trim();
+      let s = String(phoneVal || '')
+        .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
+        .replace(/^\uFF0B/, '+')
+        .trim();
       if (!s) return '';
       if (s.startsWith('00')) s = '+' + s.slice(2);
       if (!s.startsWith('+')) return '';
