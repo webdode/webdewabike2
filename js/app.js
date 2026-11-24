@@ -1306,7 +1306,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!amount || amount <= 0) return 0;
     return Math.round((amount * (1 - KTP_DISCOUNT_RATE)) / 5000) * 5000;
   };
-  let isKtpKitas = false;
+  let isKtpKitas = IS_ID;
   const hasSidebarPriceList = !!document.querySelector('.tour-sidebar-card .sidebar-price-header');
 
   // Live Recalculate Prices
@@ -4648,22 +4648,23 @@ ${data.name}`;
 
         const promoBox = sidebar.querySelector('.domestic-promo-box');
 
+        const defaultMode = IS_ID ? 'ktp' : 'standard';
         const switcher = document.createElement('div');
         switcher.className = 'ktp-price-switcher';
         switcher.setAttribute('role', 'group');
         switcher.setAttribute('aria-label', IS_ID ? 'Pilihan Tarif Tamu' : 'Guest Rate Selector');
         switcher.innerHTML = `
-          <button type="button" class="ktp-switch-btn active" data-ktp-mode="standard">
+          <button type="button" class="ktp-switch-btn ${defaultMode === 'standard' ? 'active' : ''}" data-ktp-mode="standard">
             ${IS_ID ? 'Wisatawan Umum' : 'Standard / Tourist'}
           </button>
-          <button type="button" class="ktp-switch-btn" data-ktp-mode="ktp">
+          <button type="button" class="ktp-switch-btn ${defaultMode === 'ktp' ? 'active' : ''}" data-ktp-mode="ktp">
             🇮🇩 ${IS_ID ? 'KTP / KITAS (-16,67%)' : 'KTP / KITAS (-16.67%)'}
           </button>
         `;
 
         const activeNotice = document.createElement('div');
         activeNotice.className = 'ktp-active-notice';
-        activeNotice.style.display = 'none';
+        activeNotice.style.display = defaultMode === 'ktp' ? 'block' : 'none';
         activeNotice.innerHTML = noticeHtml;
 
         priceHeader.insertAdjacentElement('afterend', switcher);
@@ -4692,6 +4693,10 @@ ${data.name}`;
           recalculateModal();
         };
 
+        if (defaultMode === 'ktp') {
+          applyMode('ktp');
+        }
+
         switcher.addEventListener('click', (e) => {
           const btn = e.target.closest('.ktp-switch-btn');
           if (!btn) return;
@@ -4702,28 +4707,29 @@ ${data.name}`;
       // Non-Package Pages (Home, All Cycling Packages, Gallery, About, Contact, See All Tours)
       const tierGroup = document.getElementById('packageTierGroup');
       if (tierGroup && !document.getElementById('guestStatusGroup')) {
+        const defaultKtp = IS_ID;
         const statusGroup = document.createElement('div');
         statusGroup.className = 'form-group';
         statusGroup.id = 'guestStatusGroup';
         statusGroup.innerHTML = `
           <label>${IS_ID ? 'Status Identitas Tamu (Diskon Khusus)' : 'Guest ID Status (Optional Discount)'}</label>
           <div class="tier-radio-group">
-            <label class="radio-card selected" data-ktp-card="standard">
-              <input type="radio" name="modalGuestStatus" value="standard" checked>
+            <label class="radio-card ${defaultKtp ? '' : 'selected'}" data-ktp-card="standard">
+              <input type="radio" name="modalGuestStatus" value="standard" ${defaultKtp ? '' : 'checked'}>
               <div class="radio-info">
                 <strong>${IS_ID ? 'Wisatawan Umum' : 'Standard / Tourist'}</strong>
                 <span>${IS_ID ? 'Tarif normal internasional' : 'Normal international rate'}</span>
               </div>
             </label>
-            <label class="radio-card" data-ktp-card="ktp">
-              <input type="radio" name="modalGuestStatus" value="ktp">
+            <label class="radio-card ${defaultKtp ? 'selected' : ''}" data-ktp-card="ktp">
+              <input type="radio" name="modalGuestStatus" value="ktp" ${defaultKtp ? 'checked' : ''}>
               <div class="radio-info">
                 <strong>🇮🇩 ${IS_ID ? 'KTP / KITAS' : 'KTP / KITAS Holder'}</strong>
                 <span>${IS_ID ? 'Diskon khusus 16,67%' : 'Special 16.67% domestic rate'}</span>
               </div>
             </label>
           </div>
-          <div class="ktp-active-notice" id="modalKtpNotice" style="display: none; margin-top: 0.65rem; margin-bottom: 0;">
+          <div class="ktp-active-notice" id="modalKtpNotice" style="display: ${defaultKtp ? 'block' : 'none'}; margin-top: 0.65rem; margin-bottom: 0;">
             ${noticeHtml}
           </div>
         `;
