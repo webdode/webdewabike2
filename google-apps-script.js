@@ -193,43 +193,71 @@ function formatSheetPhoneText_(val) {
 }
 
 function addOpBooking_(p) {
-  var opSheet = getOperationalSheet_();
-  var ts = p.timestamp || Utilities.formatDate(new Date(), "Asia/Makassar", "dd/MM/yyyy HH:mm:ss");
-  var rowVals = [
-    p.tourDate || "",
-    ts,
-    p.bookingAddress || "",
-    formatSheetPhoneText_(p.phone),
-    p.country || "",
-    p.name || "",
-    p.tourPackage || "",
-    p.jam || "",
-    p.jenisTur || "",
-    p.detail || "",
-    p.guide || "",
-    p.makanSiang || "",
-    p.driver || "",
-    p.guideBiaya || "",
-    p.bensin || "",
-    p.lainLain || "",
-    p.ket || "",
-    p.pendapatan || "",
-    p.total || "",
-    p.totalAkhirBulan || "",
-    p.rowColor || "",
-    p.detailColor || "",
-    p.makanSiangBiaya || ""
-  ];
-  opSheet.appendRow(rowVals);
-  var newRow = opSheet.getLastRow();
-  opSheet.getRange(newRow, 4).setNumberFormat("@");
-  if (p.rowColor) {
-    applyOpRowColor_(opSheet, newRow, p.rowColor);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var reqId = String(p.requestId || "").trim();
+    var cache = reqId ? CacheService.getScriptCache() : null;
+    var cacheKey = reqId ? ("op_req_" + reqId.slice(0, 120)) : "";
+    if (cache && cacheKey) {
+      var cached = cache.get(cacheKey);
+      if (cached) {
+        try {
+          var parsed = JSON.parse(cached);
+          parsed.duplicate = true;
+          return parsed;
+        } catch (err) {
+          return { status: "success", message: "Booking operasional sudah tersimpan.", duplicate: true };
+        }
+      }
+    }
+
+    var opSheet = getOperationalSheet_();
+    var ts = p.timestamp || Utilities.formatDate(new Date(), "Asia/Makassar", "dd/MM/yyyy HH:mm:ss");
+    var rowVals = [
+      p.tourDate || "",
+      ts,
+      p.bookingAddress || "",
+      formatSheetPhoneText_(p.phone),
+      p.country || "",
+      p.name || "",
+      p.tourPackage || "",
+      p.jam || "",
+      p.jenisTur || "",
+      p.detail || "",
+      p.guide || "",
+      p.makanSiang || "",
+      p.driver || "",
+      p.guideBiaya || "",
+      p.bensin || "",
+      p.lainLain || "",
+      p.ket || "",
+      p.pendapatan || "",
+      p.total || "",
+      p.totalAkhirBulan || "",
+      p.rowColor || "",
+      p.detailColor || "",
+      p.makanSiangBiaya || ""
+    ];
+    opSheet.appendRow(rowVals);
+    var newRow = opSheet.getLastRow();
+    opSheet.getRange(newRow, 4).setNumberFormat("@");
+    if (p.rowColor) {
+      applyOpRowColor_(opSheet, newRow, p.rowColor);
+    }
+    if (p.detailColor) {
+      applyOpDetailColor_(opSheet, newRow, p.detailColor);
+    }
+    var result = { status: "success", message: "Booking operasional berhasil ditambahkan.", row: newRow, timestamp: ts };
+    if (cache && cacheKey) {
+      try {
+        cache.put(cacheKey, JSON.stringify(result), 600);
+      } catch (err) {}
+    }
+    return result;
+  } finally {
+    lock.releaseLock();
   }
-  if (p.detailColor) {
-    applyOpDetailColor_(opSheet, newRow, p.detailColor);
-  }
-  return { status: "success", message: "Booking operasional berhasil ditambahkan.", row: newRow, timestamp: ts };
 }
 
 function updateOpBooking_(p) {

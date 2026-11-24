@@ -5704,9 +5704,11 @@ Message / Special Requests: ${specialRequests}`;
 
         try {
           const callbackName = 'cb_op_add_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+          const requestId = 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
           const params = new URLSearchParams({
             action: 'addOpBooking',
             noEmail: 'true',
+            requestId,
             tourDate,
             bookingAddress,
             phone: safeSheetPhone(phone),

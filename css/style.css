@@ -7841,130 +7841,196 @@ body.header-hidden-state .tour-sidebar-card {
     position: sticky !important;
     top: 90px !important;
     align-self: start !important;
-    max-height: calc(100vh - 106px) !important;
-    max-height: calc(100dvh - 106px) !important;
+    max-height: calc(100vh - 172px) !important;
+    max-height: calc(100dvh - 172px) !important;
     overflow-y: auto;
+  }
+
+  body.header-hidden-state .tour-sidebar-card {
+    top: 1rem !important;
+    max-height: calc(100vh - 2rem) !important;
+    max-height: calc(100dvh - 2rem) !important;
   }
 }
 
+/* Sticky Bottom Action Bar — Active on All Devices (Mobile, Tablet & PC) */
 .mobile-sticky-bar {
-  display: none;
+  position: fixed;
+  bottom: 0.75rem;
+  left: auto;
+  right: 1rem;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.1rem;
+  padding: 0.65rem 0.85rem 0.65rem 1.25rem;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+  /* Scroll UP reveal: exact match with .site-header */
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
+body.modal-open .mobile-sticky-bar,
+body.header-hidden-state .mobile-sticky-bar {
+  transform: translate3d(0, calc(100% + 1.5rem), 0) !important;
+  -webkit-transform: translate3d(0, calc(100% + 1.5rem), 0) !important;
+  /* Scroll DOWN hide: exact match with .site-header.header-hidden */
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.6, 1) !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+
+.mobile-sticky-price {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex-shrink: 1;
+  padding-right: 1.1rem;
+  border-right: 1px solid rgba(203, 213, 225, 0.75);
+}
+
+.mobile-sticky-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-sticky-amount {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.mobile-sticky-amount small {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.mobile-sticky-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.mobile-sticky-book-btn {
+  height: 45px;
+  padding: 0 1.35rem !important;
+  border-radius: 12px !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(16, 91, 56, 0.24);
+}
+
+.mobile-sticky-wa-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #25D366 0%, #16a34a 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mobile-sticky-wa-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.36);
+  color: #ffffff;
+}
+
+.mobile-sticky-wa-btn:active {
+  transform: scale(0.95);
+}
+
+/* Hide legacy floating WhatsApp bubble on all screens since WA button is integrated in Sticky Bottom Bar */
+.floating-wa {
+  display: none !important;
+}
+
+/* Add sufficient bottom padding on footer so bottom text is never covered by Sticky Bottom Bar */
+.site-footer {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Mobile Adjustments (<= 768px) */
 @media (max-width: 768px) {
   .mobile-sticky-bar {
-    position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 999;
     display: flex;
-    align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
-    background: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid #e2e8f0;
+    background: rgba(255, 255, 255, 0.86);
+    border: none;
+    border-top: 1px solid rgba(226, 232, 240, 0.85);
+    border-radius: 0;
     box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.1);
-    transform: translate3d(0, 0, 0);
-    -webkit-transform: translate3d(0, 0, 0);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    will-change: transform;
-    /* Scroll UP reveal: exact match with .site-header */
-    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-
-  body.modal-open .mobile-sticky-bar,
-  body.header-hidden-state .mobile-sticky-bar {
-    transform: translate3d(0, 100%, 0) !important;
-    -webkit-transform: translate3d(0, 100%, 0) !important;
-    /* Scroll DOWN hide: exact match with .site-header.header-hidden */
-    transition: transform 0.45s cubic-bezier(0.4, 0, 0.6, 1) !important;
-    box-shadow: none !important;
-    pointer-events: none;
   }
 
   .mobile-sticky-price {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    flex-shrink: 1;
+    padding-right: 0;
+    border-right: none;
   }
 
   .mobile-sticky-label {
     font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #64748b;
     line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .mobile-sticky-amount {
-    font-family: var(--font-heading);
     font-size: 1.02rem;
-    font-weight: 800;
-    color: var(--primary);
-    line-height: 1.25;
-    white-space: nowrap;
   }
 
   .mobile-sticky-amount small {
     font-size: 0.76rem;
-    font-weight: 600;
-    color: #64748b;
   }
 
   .mobile-sticky-actions {
-    display: flex;
-    align-items: center;
     gap: 0.5rem;
-    flex-shrink: 0;
   }
 
   .mobile-sticky-book-btn {
     height: 44px;
     padding: 0 1rem !important;
-    border-radius: 12px !important;
     font-size: 0.88rem !important;
-    font-weight: 700 !important;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(16, 91, 56, 0.24);
   }
 
   .mobile-sticky-wa-btn {
     width: 44px;
     height: 44px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #25D366 0%, #16a34a 100%);
-    color: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
-    transition: transform 0.15s ease;
   }
 
-  .mobile-sticky-wa-btn:active {
-    transform: scale(0.95);
-  }
-
-  /* Prevent old floating WhatsApp button from overlapping Sticky Bottom Bar on mobile */
-  .floating-wa {
-    display: none !important;
-  }
-
-  /* Add sufficient bottom padding on footer so bottom text is never covered by Sticky Bottom Bar */
   .site-footer {
     padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
   }
