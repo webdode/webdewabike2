@@ -4074,6 +4074,7 @@ input[type="date"].date-is-closed::-webkit-calendar-picker-indicator {
 
   .hero-section::before {
     background-image: url('../images/hero-bg-mobile.webp') !important;
+    background-image: image-set(url('../images/hero-bg-mobile.avif') type('image/avif'), url('../images/hero-bg-mobile.webp') type('image/webp')) !important;
     background-position: center 22% !important;
     background-size: cover !important;
     transform: translate3d(0, var(--hero-translate-y, 0px), 0) scale(var(--hero-scale, 1));
