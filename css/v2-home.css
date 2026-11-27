@@ -14,8 +14,8 @@ body.v2 {
   --v2-gold-rgb: 184, 137, 59;
   --v2-ivory: #faf7f1;
   --v2-sand: #f3ede2;
-  --v2-ink: #1c2420;
-  --v2-text: #4a524d;
+  --v2-ink: #111a16;
+  --v2-text: #27332d;
   --v2-line: #e7dfd1;
   --v2-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --v2-shadow: 0 18px 40px -18px rgba(15, 59, 42, 0.28);
@@ -29,22 +29,29 @@ body.v2 {
   --primary-rgb: 15, 59, 42;
   --accent: #b8893b;
   --bg-page: #faf7f1;
-  --text-main: #4a524d;
-  --text-muted: #6b716c;
-  --dark: #1c2420;
+  --text-main: #27332d;
+  --text-muted: #4b5550;
+  --dark: #111a16;
 
   background-color: var(--v2-ivory);
   color: var(--v2-text);
+  -webkit-font-smoothing: antialiased;
 }
 
 /* ---------- Typography ---------- */
 body.v2 .section-title,
-body.v2 .tier-text h3,
+body.v2 .tier-text h3 {
+  font-family: var(--v2-serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--v2-ink);
+}
+
 body.v2 .tier-card h4,
 body.v2 .step-content h4,
 body.v2 .about-trips-heading {
-  font-family: var(--v2-serif);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--v2-ink);
 }
@@ -66,12 +73,12 @@ body.v2 .section-header.text-center .section-title::after {
 
 body.v2 .section-tag {
   background: transparent;
-  color: var(--v2-gold);
+  color: #8c621b;
   padding: 0;
   border-radius: 0;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.22em;
   margin-bottom: 0.9rem;
   display: inline-flex;
   align-items: center;
@@ -206,33 +213,33 @@ body.v2 .v2-hero-eyebrow::after {
 
 body.v2 .hero-title {
   font-family: var(--v2-serif);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(2.6rem, 6vw, 4.6rem);
-  letter-spacing: 0.04em;
-  line-height: 1.05;
-  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+  letter-spacing: 0.03em;
+  line-height: 1.06;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
   animation: v2FadeUp 1s 0.1s var(--v2-ease) both;
 }
 
 body.v2 .hero-subtitle-line {
-  font-family: var(--v2-serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(1.1rem, 2.1vw, 1.55rem);
+  font-family: var(--font-heading);
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2vw, 1.48rem);
   letter-spacing: 0.01em;
-  color: #f3e6c8;
-  margin-top: 0.9rem;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+  color: #f7ebd0;
+  margin-top: 0.85rem;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
 }
 
 body.v2 .hero-desc {
-  font-size: 1.08rem;
-  font-weight: 300;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.06rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.96);
   max-width: 580px;
   margin-top: 0.4rem;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
   animation: v2FadeUp 1s 0.2s var(--v2-ease) both;
 }
 
@@ -471,9 +478,9 @@ body.v2 .f-bullet-icon {
 }
 
 body.v2 .f-bullet strong {
-  font-family: var(--v2-serif);
-  font-weight: 600;
-  font-size: 1.08rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
   color: var(--v2-ink);
   line-height: 1.35;
 }
@@ -596,7 +603,7 @@ body.v2 .saving-card .tier-badge-label { background: var(--v2-sand); color: var(
 
 body.v2 .tier-card h4 { font-size: 1.5rem; }
 body.v2 .tier-price { border-bottom: 1px solid var(--v2-line); }
-body.v2 .tier-price span { font-family: var(--v2-serif); font-weight: 600; font-size: 1.85rem; color: var(--v2-forest); }
+body.v2 .tier-price span { font-family: var(--font-heading); font-weight: 800; font-size: 1.75rem; color: var(--v2-forest); }
 body.v2 .saving-card .tier-price span { color: var(--v2-ink); }
 body.v2 .check { color: var(--v2-gold); }
 body.v2 .cross { color: #b45454; }
@@ -669,10 +676,10 @@ body.v2 .gallery-overlay {
 }
 
 body.v2 .gallery-overlay span {
-  font-family: var(--v2-serif);
-  font-weight: 500;
-  font-style: italic;
-  font-size: 1.15rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-style: normal;
+  font-size: 1.05rem;
   letter-spacing: 0.01em;
   transform: translateY(6px);
   transition: transform 0.5s var(--v2-ease);
@@ -724,10 +731,10 @@ body.v2 .review-card:hover {
 }
 
 body.v2 .review-quote {
-  font-family: var(--v2-serif);
-  font-style: italic;
-  font-size: 1.04rem;
-  line-height: 1.75;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.98rem;
+  line-height: 1.72;
   color: var(--v2-ink);
 }
 
@@ -736,9 +743,9 @@ body.v2 .reviewer-meta { border-top: 1px solid var(--v2-line); }
 body.v2 .reviewer-meta .avatar {
   background: var(--v2-forest);
   color: var(--v2-gold-soft);
-  font-family: var(--v2-serif);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.03em;
   box-shadow: 0 0 0 3px #fff, 0 0 0 4px rgba(var(--v2-gold-rgb), 0.5);
 }
 
@@ -762,9 +769,9 @@ body.v2 .faq-item.active {
 }
 
 body.v2 .faq-question {
-  font-family: var(--v2-serif);
+  font-family: var(--font-heading);
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--v2-ink);
   padding: 1.35rem 1.5rem;
 }
@@ -852,14 +859,14 @@ body.v2 .page-hero {
 
 body.v2 .page-hero h1 {
   font-family: var(--v2-serif);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.01em;
-  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.55);
 }
 
 body.v2 .page-hero-subtitle {
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 300;
+  color: rgba(255, 255, 255, 0.96);
+  font-weight: 400;
   line-height: 1.75;
 }
 
@@ -928,8 +935,8 @@ body.v2 .package-card:hover {
 
 body.v2 .package-title,
 body.v2 .package-title a {
-  font-family: var(--v2-serif);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   color: var(--v2-ink);
 }
 
@@ -964,8 +971,8 @@ body.v2 .tour-sidebar-card {
 body.v2 .tour-main-card h2,
 body.v2 .tour-main-card h3,
 body.v2 .tour-sidebar-card h3 {
-  font-family: var(--v2-serif);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   color: var(--v2-ink);
 }
 
@@ -1004,8 +1011,8 @@ body.v2 .facility-card:hover {
 body.v2 .benefit-card h3,
 body.v2 .team-card h3,
 body.v2 .facility-card h3 {
-  font-family: var(--v2-serif);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   color: var(--v2-ink);
 }
 
@@ -1027,8 +1034,8 @@ body.v2 .contact-card-box {
 
 body.v2 .contact-info h2,
 body.v2 .contact-card-box h3 {
-  font-family: var(--v2-serif);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   color: var(--v2-ink);
 }
 
@@ -1051,8 +1058,8 @@ body.v2 .blog-card-title,
 body.v2 .blog-prose h2,
 body.v2 .blog-prose h3,
 body.v2 .blog-sidebar-card h3 {
-  font-family: var(--v2-serif);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   color: var(--v2-ink);
 }
 
