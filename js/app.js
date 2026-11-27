@@ -3977,9 +3977,15 @@ ${data.name}`;
 
       // Find local workspace root folder if browsing offline
       const pathname = window.location.pathname;
-      const marker = '/dewa-bike-tour/';
-      const markerIdx = pathname.lastIndexOf(marker);
-      const rootPrefix = markerIdx !== -1 ? pathname.substring(0, markerIdx + marker.length) : '';
+      const markers = ['/dewa-bike-tour-v2/', '/dewa-bike-tour/'];
+      let rootPrefix = '';
+      for (const marker of markers) {
+        const idx = pathname.lastIndexOf(marker);
+        if (idx !== -1) {
+          rootPrefix = pathname.substring(0, idx + marker.length);
+          break;
+        }
+      }
 
       const parts = href.split('#');
       const baseAndQuery = parts[0].split('?');

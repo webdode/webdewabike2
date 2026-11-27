@@ -170,6 +170,10 @@ body.v2 .header-actions .btn-sm { padding: 0.55rem 1.15rem; }
 /* ==========================================================================
    HERO
    ========================================================================== */
+body.v2 .hero-section {
+  padding-bottom: 4.5rem;
+}
+
 body.v2 .hero-overlay {
   background:
     radial-gradient(ellipse at center, rgba(10, 20, 15, 0.15) 0%, rgba(10, 20, 15, 0.55) 75%),
@@ -495,6 +499,7 @@ body.v2 .about-highlight-box::before {
   font-size: 7rem;
   color: rgba(var(--v2-gold-rgb), 0.25);
   line-height: 1;
+  pointer-events: none;
 }
 
 body.v2 .about-highlight-box p { color: rgba(255, 255, 255, 0.85); margin-bottom: 0.6rem; }
@@ -708,6 +713,7 @@ body.v2 .review-card::before {
   font-size: 5rem;
   line-height: 1;
   color: rgba(var(--v2-gold-rgb), 0.28);
+  pointer-events: none;
 }
 
 body.v2 .review-card:hover {
