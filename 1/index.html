@@ -6303,7 +6303,13 @@ Message / Special Requests: ${specialRequests}`;
       if (isNaN(d.getTime())) return iso;
       return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     }
+    let notaCloudHistory = null;
+    let notaCloudLoaded = false;
+
     function notaLoadHistory() {
+      if (Array.isArray(notaCloudHistory)) {
+        return notaCloudHistory.slice();
+      }
       let list = [];
       try { list = JSON.parse(localStorage.getItem(NOTA_STORAGE_KEY) || '[]') || []; } catch (e) { list = []; }
       let skipSeed = false;
@@ -6336,7 +6342,102 @@ Message / Special Requests: ${specialRequests}`;
       return list;
     }
     function notaSaveHistory(list) {
-      localStorage.setItem(NOTA_STORAGE_KEY, JSON.stringify(list.slice(0, 200)));
+      const trimmed = (Array.isArray(list) ? list : []).slice(0, 200);
+      if (notaCloudLoaded) {
+        notaCloudHistory = trimmed.slice();
+      }
+      try { localStorage.setItem(NOTA_STORAGE_KEY, JSON.stringify(trimmed)); } catch (e) {}
+    }
+
+    async function loadNotaHistoryFromCloud() {
+      try {
+        const cb = 'cb_nota_get_' + Date.now();
+        const res = await fetchJSONP(`${APPS_SCRIPT_URL}?action=getNotaHistory`, cb, 35000);
+        if (!res || res.status !== 'success' || !Array.isArray(res.data)) return;
+
+        const cloudList = res.data.slice();
+        const cloudNums = new Set(cloudList.map(n => String(n.number || '').trim().toUpperCase()).filter(Boolean));
+        let localList = [];
+        try { localList = JSON.parse(localStorage.getItem(NOTA_STORAGE_KEY) || '[]') || []; } catch (e) { localList = []; }
+        let skipSeed = false;
+        try { skipSeed = localStorage.getItem('dewa_nota_deleted_261121_01') === '1'; } catch (e) {}
+        if (!cloudList.length && !skipSeed && !localList.some(n => String(n.number || '').toUpperCase() === 'DBT-261121-01')) {
+          localList = notaLoadHistory();
+        }
+        const missingLocal = localList.filter(n => {
+          const k = String((n && n.number) || '').trim().toUpperCase();
+          return k && !cloudNums.has(k);
+        });
+
+        let finalList = cloudList;
+        if (missingLocal.length) {
+          const payload = JSON.stringify(missingLocal);
+          const syncUrl = `${APPS_SCRIPT_URL}?action=syncNotaHistory&data=${encodeURIComponent(payload)}`;
+          if (syncUrl.length <= 6500) {
+            const syncCb = 'cb_nota_sync_' + Date.now();
+            const syncRes = await fetchJSONP(syncUrl, syncCb, 35000);
+            if (syncRes && syncRes.status === 'success' && Array.isArray(syncRes.data)) {
+              finalList = syncRes.data;
+            }
+          } else {
+            await fetch(APPS_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'syncNotaHistory', data: missingLocal })
+            });
+            finalList = [...missingLocal, ...cloudList];
+          }
+        }
+
+        notaCloudLoaded = true;
+        notaCloudHistory = finalList.slice(0, 200);
+        try { localStorage.setItem(NOTA_STORAGE_KEY, JSON.stringify(notaCloudHistory)); } catch (e) {}
+        if (typeof notaRenderHistory === 'function') notaRenderHistory();
+        if (typeof renderOpTable === 'function') renderOpTable();
+      } catch (err) {
+        console.warn('Gagal memuat Nota Tersimpan dari Google Spreadsheet:', err);
+      }
+    }
+
+    async function saveNotaToCloud(record, silent) {
+      if (!record || !record.number) return;
+      try {
+        const encoded = encodeURIComponent(JSON.stringify(record));
+        const url = `${APPS_SCRIPT_URL}?action=saveNota&noEmail=true&data=${encoded}`;
+        if (url.length <= 6500) {
+          const cb = 'cb_nota_save_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+          const res = await fetchJSONP(url, cb, 35000);
+          if (!res || res.status !== 'success') {
+            throw new Error((res && res.message) || 'Gagal menyimpan nota ke Spreadsheet');
+          }
+        } else {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'saveNota', data: record })
+          });
+        }
+        if (!silent) {
+          showToast(`Nota ${record.number} tersimpan ke Google Spreadsheet!`);
+        }
+      } catch (err) {
+        console.warn('Gagal sinkronisasi nota ke Spreadsheet:', err);
+        if (!silent) {
+          showToast(`Nota tersimpan di browser, tetapi gagal sync ke Spreadsheet: ${err.message}`, 'warning');
+        }
+      }
+    }
+
+    async function deleteNotaFromCloud(notaNumber) {
+      if (!notaNumber) return;
+      try {
+        const cb = 'cb_nota_del_' + Date.now();
+        await fetchJSONP(`${APPS_SCRIPT_URL}?action=deleteNota&noEmail=true&number=${encodeURIComponent(notaNumber)}`, cb, 35000);
+      } catch (err) {
+        console.warn('Gagal menghapus nota di Spreadsheet:', err);
+      }
     }
     function notaGenerateNumber(isoDate) {
       const iso = isoDate || getLocalIsoDate(0);
@@ -6629,8 +6730,9 @@ Message / Special Requests: ${specialRequests}`;
       notaSaveHistory(list);
       notaRenderHistory();
       renderOpTable();
+      saveNotaToCloud(record, silent);
       if (!silent) {
-        showToast(`Nota ${record.number} tersimpan!`);
+        showToast(`Menyimpan Nota ${record.number} ke Spreadsheet...`);
         if (typeof notaAutoBackupPhotoToDrive === 'function') notaAutoBackupPhotoToDrive();
       }
       return record;
@@ -6655,6 +6757,7 @@ Message / Special Requests: ${specialRequests}`;
       notaSaveHistory(list);
       notaRenderHistory();
       renderOpTable();
+      deleteNotaFromCloud(n.number);
       showToast('Nota dihapus.');
     };
 
@@ -7280,6 +7383,7 @@ Message / Special Requests: ${specialRequests}`;
       loadBookings();
       loadOpBookings();
       loadClosedDates();
+      loadNotaHistoryFromCloud();
     });
   </script>
 </body>

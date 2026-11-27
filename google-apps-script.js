@@ -45,6 +45,224 @@ function saveClosedDatesHelper(dataInput) {
   return dataStr;
 }
 
+// Helper Tab Nota_Tersimpan (Sinkronisasi Nota Tersimpan lintas perangkat & mode Private - 100% Bebas Email)
+var NOTA_SHEET_NAME = "Nota_Tersimpan";
+var NOTA_HEADERS = [
+  "No. Nota",
+  "Tanggal Nota",
+  "Nama Tamu",
+  "No. Telepon",
+  "Hotel / Pickup",
+  "Tanggal Tour",
+  "Paket Tour",
+  "Mata Uang",
+  "Diskon",
+  "Sudah Dibayar",
+  "Metode Bayar",
+  "Mode Status",
+  "Status",
+  "Total",
+  "Items (JSON)",
+  "Catatan",
+  "Linked Row",
+  "Saved At"
+];
+
+function getNotaSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var notaSheet = ss.getSheetByName(NOTA_SHEET_NAME);
+  if (!notaSheet) {
+    notaSheet = ss.insertSheet(NOTA_SHEET_NAME);
+    notaSheet.appendRow(NOTA_HEADERS);
+    notaSheet.getRange(1, 1, 1, NOTA_HEADERS.length)
+      .setFontWeight("bold")
+      .setBackground("#105b38")
+      .setFontColor("#ffffff");
+    notaSheet.setFrozenRows(1);
+  }
+  return notaSheet;
+}
+
+function normalizeNotaDateCell_(val) {
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return Utilities.formatDate(val, "Asia/Makassar", "yyyy-MM-dd");
+  }
+  return String(val || "");
+}
+
+function notaObjToRow_(n) {
+  var itemsJson = "[]";
+  try {
+    itemsJson = JSON.stringify(Array.isArray(n.items) ? n.items : []);
+  } catch (e) {}
+  return [
+    String(n.number || "").trim(),
+    String(n.date || ""),
+    String(n.guestName || ""),
+    formatSheetPhoneText_(n.phone),
+    String(n.hotel || ""),
+    String(n.tourDate || ""),
+    String(n.package || ""),
+    String(n.currency || "IDR"),
+    n.discount !== undefined && n.discount !== null ? String(n.discount) : "",
+    n.paid !== undefined && n.paid !== null ? String(n.paid) : "",
+    String(n.payMethod || "Cash"),
+    String(n.statusMode || "auto"),
+    String(n.status || "unpaid"),
+    Number(n.total || 0),
+    itemsJson,
+    String(n.note || ""),
+    n.linkedRow ? String(n.linkedRow) : "",
+    String(n.savedAt || new Date().toISOString())
+  ];
+}
+
+function readNotaHistory_() {
+  var notaSheet = getNotaSheet_();
+  var lastRow = notaSheet.getLastRow();
+  var rows = [];
+  if (lastRow >= 2) {
+    var values = notaSheet.getRange(2, 1, lastRow - 1, NOTA_HEADERS.length).getValues();
+    for (var i = 0; i < values.length; i++) {
+      var r = values[i];
+      var num = String(r[0] || "").trim();
+      if (!num && !String(r[2] || "").trim()) continue;
+      var items = [];
+      try {
+        items = JSON.parse(String(r[14] || "[]")) || [];
+      } catch (e) {
+        items = [];
+      }
+      var phoneStr = String(r[3] || "");
+      if (phoneStr.charAt(0) === "'") phoneStr = phoneStr.slice(1);
+      var linkedVal = String(r[16] || "").trim();
+      var linkedNum = linkedVal ? parseInt(linkedVal, 10) : null;
+      rows.push({
+        number: num,
+        date: normalizeNotaDateCell_(r[1]),
+        guestName: String(r[2] || ""),
+        phone: phoneStr,
+        hotel: String(r[4] || ""),
+        tourDate: normalizeNotaDateCell_(r[5]),
+        package: String(r[6] || ""),
+        currency: String(r[7] || "IDR"),
+        discount: String(r[8] || ""),
+        paid: String(r[9] || ""),
+        payMethod: String(r[10] || "Cash"),
+        statusMode: String(r[11] || "auto"),
+        status: String(r[12] || "unpaid"),
+        total: Number(r[13] || 0),
+        items: Array.isArray(items) ? items : [],
+        note: String(r[15] || ""),
+        linkedRow: (!isNaN(linkedNum) && linkedNum > 0) ? linkedNum : null,
+        savedAt: (r[17] instanceof Date) ? r[17].toISOString() : String(r[17] || "")
+      });
+    }
+  }
+  rows.sort(function(a, b) {
+    return String(b.savedAt || "").localeCompare(String(a.savedAt || ""));
+  });
+  return { status: "success", total: rows.length, data: rows };
+}
+
+function saveNota_(dataInput) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var notaObj = typeof dataInput === "string" ? JSON.parse(dataInput) : (dataInput || {});
+    var num = String(notaObj.number || "").trim();
+    if (!num) {
+      return { status: "error", message: "Nomor nota wajib diisi." };
+    }
+    var notaSheet = getNotaSheet_();
+    var rowVals = notaObjToRow_(notaObj);
+    var lastRow = notaSheet.getLastRow();
+    var targetRow = -1;
+    if (lastRow >= 2) {
+      var nums = notaSheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      var targetUpper = num.toUpperCase();
+      for (var i = 0; i < nums.length; i++) {
+        if (String(nums[i][0] || "").trim().toUpperCase() === targetUpper) {
+          targetRow = i + 2;
+          break;
+        }
+      }
+    }
+    if (targetRow >= 2) {
+      notaSheet.getRange(targetRow, 1, 1, NOTA_HEADERS.length).setValues([rowVals]);
+      notaSheet.getRange(targetRow, 4).setNumberFormat("@");
+    } else {
+      notaSheet.appendRow(rowVals);
+      var newRow = notaSheet.getLastRow();
+      notaSheet.getRange(newRow, 4).setNumberFormat("@");
+    }
+    return { status: "success", message: "Nota tersimpan di Google Spreadsheet.", number: num };
+  } catch (err) {
+    return { status: "error", message: err.toString() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function deleteNota_(notaNumber) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var num = String(notaNumber || "").trim().toUpperCase();
+    if (!num) return { status: "error", message: "Nomor nota tidak valid." };
+    var notaSheet = getNotaSheet_();
+    var lastRow = notaSheet.getLastRow();
+    if (lastRow >= 2) {
+      var nums = notaSheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      for (var i = nums.length - 1; i >= 0; i--) {
+        if (String(nums[i][0] || "").trim().toUpperCase() === num) {
+          notaSheet.deleteRow(i + 2);
+        }
+      }
+    }
+    return { status: "success", message: "Nota dihapus dari Google Spreadsheet.", number: notaNumber };
+  } catch (err) {
+    return { status: "error", message: err.toString() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function syncNotaHistory_(dataInput) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var list = typeof dataInput === "string" ? JSON.parse(dataInput) : (dataInput || []);
+    if (!Array.isArray(list)) list = [];
+    var notaSheet = getNotaSheet_();
+    var lastRow = notaSheet.getLastRow();
+    var existing = {};
+    if (lastRow >= 2) {
+      var nums = notaSheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      for (var i = 0; i < nums.length; i++) {
+        var key = String(nums[i][0] || "").trim().toUpperCase();
+        if (key) existing[key] = true;
+      }
+    }
+    var added = 0;
+    for (var j = 0; j < list.length; j++) {
+      var n = list[j];
+      var num = String((n && n.number) || "").trim();
+      if (!num || existing[num.toUpperCase()]) continue;
+      notaSheet.appendRow(notaObjToRow_(n));
+      var newRow = notaSheet.getLastRow();
+      notaSheet.getRange(newRow, 4).setNumberFormat("@");
+      existing[num.toUpperCase()] = true;
+      added++;
+    }
+    return { status: "success", added: added, data: readNotaHistory_().data };
+  } catch (err) {
+    return { status: "error", message: err.toString() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 // Helper Tab Operasional_Booking (Sesuai Google Form & Google Sheet Dewa Bike Booking + Row Color)
 var OP_SHEET_NAME = "Operasional_Booking";
 var OP_HEADERS = [
@@ -583,6 +801,20 @@ function doGet(e) {
       return createResponse(deleteOpBookingsBeforeYear_(e && e.parameter && e.parameter.year), callback);
     }
 
+    // Aksi 4C: NOTA TERSIMPAN (Sinkronisasi Google Sheets - 100% BEBAS EMAIL)
+    if (action === "getNotaHistory") {
+      return createResponse(readNotaHistory_(), callback);
+    }
+    if (action === "saveNota") {
+      return createResponse(saveNota_(e && e.parameter && e.parameter.data), callback);
+    }
+    if (action === "deleteNota") {
+      return createResponse(deleteNota_(e && e.parameter && e.parameter.number), callback);
+    }
+    if (action === "syncNotaHistory") {
+      return createResponse(syncNotaHistory_(e && e.parameter && e.parameter.data), callback);
+    }
+
     // Aksi 5: BACA SEMUA DATA BOOKING (Default)
     var lastRow = sheet.getLastRow();
     var lastCol = Math.max(sheet.getLastColumn(), 6);
@@ -723,6 +955,22 @@ function doPost(e) {
     }
     if (data.action === "bulkImportOpBookings") {
       return ContentService.createTextOutput(JSON.stringify(bulkImportOpBookings_(data.rows, data.clearExisting === true)))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    if (data.action === "getNotaHistory") {
+      return ContentService.createTextOutput(JSON.stringify(readNotaHistory_()))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    if (data.action === "saveNota") {
+      return ContentService.createTextOutput(JSON.stringify(saveNota_(data.data)))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    if (data.action === "deleteNota") {
+      return ContentService.createTextOutput(JSON.stringify(deleteNota_(data.number)))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    if (data.action === "syncNotaHistory") {
+      return ContentService.createTextOutput(JSON.stringify(syncNotaHistory_(data.data)))
         .setMimeType(ContentService.MimeType.JSON);
     }
     if (data.action === "saveNotaToDrive") {
