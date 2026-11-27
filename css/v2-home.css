@@ -793,6 +793,13 @@ body.v2 .site-footer {
   background-image: radial-gradient(circle at 15% 0%, rgba(var(--v2-gold-rgb), 0.12) 0%, transparent 40%);
   color: rgba(255, 255, 255, 0.72);
   border-top: 2px solid var(--v2-gold);
+  padding: 2.75rem 0 calc(1.25rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+body.v2 .footer-content,
+body.v2 .footer-content.footer-3-col {
+  gap: 2rem;
+  padding-bottom: 1.75rem;
 }
 
 body.v2 .site-footer .logo-title { color: #fff; }
@@ -801,6 +808,7 @@ body.v2 .site-footer h4 {
   font-weight: 600;
   color: var(--v2-gold-soft);
   letter-spacing: 0.02em;
+  margin-bottom: 0.75rem;
 }
 
 body.v2 .site-footer p { color: rgba(255, 255, 255, 0.72); }
@@ -808,9 +816,20 @@ body.v2 .site-footer strong { color: #fff; }
 body.v2 .site-footer a:not(.social-icon-btn) { color: var(--v2-gold-soft); }
 body.v2 .site-footer a:not(.social-icon-btn):hover { color: #fff; }
 
-body.v2 .footer-map-wrap { border-radius: 16px; overflow: hidden; border: 1px solid rgba(var(--v2-gold-rgb), 0.35); }
+body.v2 .footer-map-wrap {
+  height: 120px;
+  margin-bottom: 0.55rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(var(--v2-gold-rgb), 0.35);
+}
 
-body.v2 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); background: transparent; }
+body.v2 .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  padding-top: 1rem;
+  font-size: 0.86rem;
+}
 body.v2 .footer-bottom p { color: rgba(255, 255, 255, 0.55); }
 
 /* ---------- Floating / sticky ---------- */
