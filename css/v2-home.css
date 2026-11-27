@@ -1527,3 +1527,386 @@ body.page-packages .car-charter-card .btn-primary:hover {
   body.page-packages .packages-grid { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 2rem !important; }
   body.page-packages .package-desc { -webkit-line-clamp: 5; }
 }
+
+/* ==========================================================================
+   PAGE: TOUR DETAIL (e.g. Kintamani Downhill) — scoped via body.page-detail
+   !important is used only to neutralise legacy inline styles in the HTML.
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+body.page-detail .page-hero {
+  text-align: center;
+  padding-top: 5rem;
+  padding-bottom: 4.5rem;
+}
+body.page-detail .page-hero .container { display: flex; flex-direction: column; align-items: center; }
+body.page-detail .page-hero .breadcrumb { justify-content: center; }
+body.page-detail .page-hero h1 { max-width: 860px; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.15; }
+body.page-detail .page-hero-subtitle { max-width: 680px; margin-left: auto; margin-right: auto; }
+
+/* ---------- Package quick navigation ---------- */
+body.page-detail .package-nav-section {
+  background: var(--v2-ivory) !important;
+  padding: 0 1rem !important;
+  border-bottom: none !important;
+}
+body.page-detail .package-nav-section .container { max-width: 1000px !important; }
+
+body.page-detail .package-nav-card {
+  margin-top: -2.25rem;
+  background: #fff !important;
+  border: 1px solid var(--v2-line) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--v2-shadow) !important;
+  padding: 1.35rem 1.5rem !important;
+  gap: 0.9rem !important;
+}
+
+body.page-detail .pkg-category-title {
+  font-family: var(--font-heading) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+  color: #8c621b !important;
+}
+
+body.page-detail .pkg-btn-group { gap: 0.5rem !important; }
+
+body.page-detail .pkg-btn {
+  border-radius: 999px !important;
+  padding: 0.6rem 1.25rem !important;
+  font-family: var(--font-heading);
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  background: #fff !important;
+  color: var(--v2-ink) !important;
+  border: 1px solid var(--v2-line) !important;
+  box-shadow: none !important;
+  transition: var(--transition);
+}
+body.page-detail a.pkg-btn:hover { border-color: var(--v2-gold) !important; color: var(--v2-forest) !important; }
+body.page-detail .pkg-btn.active {
+  background: var(--v2-forest) !important;
+  border-color: var(--v2-forest) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 18px -8px rgba(var(--v2-forest-rgb), 0.6) !important;
+}
+
+body.page-detail .pkg-nav-footer { border-top: 1px solid var(--v2-line) !important; padding-top: 0.8rem !important; }
+body.page-detail .pkg-cross-label { color: var(--text-muted) !important; font-weight: 600 !important; }
+body.page-detail .pkg-cross-sep { color: var(--v2-line) !important; }
+body.page-detail .pkg-sub-btn {
+  background: var(--v2-ivory) !important;
+  color: var(--v2-ink) !important;
+  border: 1px solid var(--v2-line) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+}
+body.page-detail .pkg-sub-btn:hover { border-color: var(--v2-gold) !important; color: var(--v2-forest) !important; }
+body.page-detail .pkg-sub-btn.highlight {
+  background: rgba(var(--v2-gold-rgb), 0.12) !important;
+  color: #8c621b !important;
+  border-color: rgba(var(--v2-gold-rgb), 0.45) !important;
+}
+
+/* ---------- Layout ---------- */
+body.page-detail .tour-detail-section { padding: 3.5rem 0 5rem; background: var(--v2-ivory); }
+body.page-detail .tour-detail-grid { gap: 2rem; }
+
+body.page-detail .tour-main-card {
+  border: 1px solid var(--v2-line);
+  border-radius: 24px;
+  padding: 2.25rem;
+  box-shadow: var(--v2-shadow-soft);
+}
+
+/* Header row: badge + rating */
+body.page-detail .tour-header-badge .package-badge {
+  background: rgba(var(--v2-gold-rgb), 0.12) !important;
+  color: #8c621b !important;
+  border: 1px solid rgba(var(--v2-gold-rgb), 0.45);
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  padding: 0.45rem 0.9rem;
+  box-shadow: none;
+}
+body.page-detail .tour-header-badge > span[style] {
+  color: var(--v2-forest) !important;
+  font-size: 0.88rem;
+}
+
+/* Specs strip */
+body.page-detail .tour-specs-strip {
+  background: var(--v2-ivory);
+  border: 1px solid var(--v2-line);
+  border-radius: 18px;
+  padding: 0.5rem;
+  gap: 0;
+}
+body.page-detail .tour-specs-strip .spec-item {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0.9rem 0.6rem;
+  position: relative;
+}
+body.page-detail .tour-specs-strip .spec-item + .spec-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: var(--v2-line);
+}
+body.page-detail .spec-item strong {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--v2-forest);
+}
+body.page-detail .spec-item span {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Photo slider */
+body.page-detail .tour-slider { border-radius: 20px; height: 460px; }
+body.page-detail .slider-btn {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(var(--v2-gold-rgb), 0.35);
+  color: var(--v2-forest);
+}
+body.page-detail .slider-btn:hover { background: var(--v2-forest); color: #fff; }
+body.page-detail .slider-counter { border-radius: 999px; }
+body.page-detail .tour-thumb { border-radius: 10px; }
+body.page-detail .tour-thumb.active { border-color: var(--v2-gold); opacity: 1; }
+
+/* Description */
+body.page-detail .tour-description > h3 {
+  font-family: var(--v2-serif) !important;
+  font-weight: 700;
+  color: var(--v2-ink) !important;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  line-height: 1.25;
+  margin-top: 2rem;
+}
+
+/* "Lunch ✅, pickup ✅" line → soft pill */
+body.page-detail .tour-description > h3 + p[style] {
+  display: inline-block;
+  background: rgba(var(--v2-forest-rgb), 0.07);
+  color: var(--v2-forest) !important;
+  border: 1px solid rgba(var(--v2-forest-rgb), 0.15);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600 !important;
+}
+
+/* Sub-headings (ITINERARY, WHAT TO BRING …) → small gold eyebrow */
+body.page-detail .tour-description > h4,
+body.page-detail .included-box h4 {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8c621b;
+  margin: 2.25rem 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+body.page-detail .tour-description > h4::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--v2-line);
+}
+body.page-detail .included-box h4 { margin-top: 0; }
+
+/* Bike sizing card */
+body.page-detail .bike-sizing-card {
+  background: #fff !important;
+  border: 1px solid var(--v2-line) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+}
+body.page-detail .bike-sizing-title { font-family: var(--font-heading); color: var(--v2-ink); }
+body.page-detail .bike-photo-badge { border-radius: 999px; }
+
+/* Program steps → elegant timeline */
+body.page-detail .tour-program-list {
+  position: relative;
+  padding-left: 1.5rem;
+  gap: 0.85rem;
+}
+body.page-detail .tour-program-list::before {
+  content: '';
+  position: absolute;
+  left: 0.35rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--v2-gold) 0%, rgba(var(--v2-gold-rgb), 0.2) 100%);
+}
+body.page-detail .program-step {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--v2-line);
+  border-left: 1px solid var(--v2-line);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+}
+body.page-detail .program-step::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.5rem + 0.35rem - 5px);
+  top: 1.2rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--v2-gold);
+}
+body.page-detail .program-step:hover { border-color: rgba(var(--v2-gold-rgb), 0.5); }
+body.page-detail .program-step-title { font-size: 1rem; color: var(--v2-ink); }
+body.page-detail .program-step-desc { color: var(--v2-text); line-height: 1.7; }
+body.page-detail .program-bullet { color: var(--v2-gold); }
+
+/* Itinerary (morning / afternoon) boxes */
+body.page-detail .tour-description > div[style*="grid"] { gap: 1rem !important; }
+body.page-detail .tour-description > div[style*="grid"] > div {
+  background: #fff !important;
+  border: 1px solid var(--v2-line) !important;
+  border-top: 3px solid var(--v2-gold) !important;
+  border-radius: 16px !important;
+  padding: 1.15rem 1.25rem !important;
+  font-size: 0.9rem !important;
+  line-height: 1.85 !important;
+  color: var(--v2-text);
+}
+body.page-detail .tour-description > div[style*="grid"] > div > strong {
+  font-family: var(--font-heading);
+  color: var(--v2-forest) !important;
+  font-size: 1rem;
+}
+
+/* What's included */
+body.page-detail .included-box {
+  background: var(--v2-ivory);
+  border: 1px solid var(--v2-line);
+  border-radius: 18px;
+  padding: 1.5rem 1.6rem;
+}
+body.page-detail .check-list li { color: var(--v2-ink); font-size: 0.92rem; }
+body.page-detail .included-box > p[style] {
+  color: #9b3d3d !important;
+  border-top: 1px dashed var(--v2-line);
+  padding-top: 0.85rem;
+  margin-top: 1rem !important;
+}
+
+/* FAQ header inside page */
+body.page-detail .tour-faq-section { border-top: 1px solid var(--v2-line) !important; }
+body.page-detail .tour-faq-section .section-tag {
+  background: transparent !important;
+  color: #8c621b !important;
+  padding: 0 !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.22em !important;
+}
+body.page-detail .tour-faq-section h4[style] {
+  font-family: var(--v2-serif) !important;
+  font-weight: 700;
+  color: var(--v2-ink) !important;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem) !important;
+}
+
+/* ---------- Sticky booking sidebar ---------- */
+body.page-detail .tour-sidebar-card {
+  border: 1px solid var(--v2-line);
+  border-radius: 24px;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-shadow: var(--v2-shadow) !important;
+}
+
+body.page-detail .sidebar-price-header {
+  background: var(--v2-forest);
+  background-image: radial-gradient(circle at 0% 0%, rgba(var(--v2-gold-rgb), 0.25) 0%, transparent 55%);
+  padding: 1.4rem 1.4rem 1.25rem;
+  margin: 0 0 1.1rem;
+  border-bottom: 1px solid rgba(var(--v2-gold-rgb), 0.45);
+}
+body.page-detail .sidebar-price-header > span {
+  color: var(--v2-gold-soft);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+body.page-detail .sidebar-price-header h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.65rem;
+  color: #fff !important;
+}
+body.page-detail .sidebar-price-header h3 small { color: rgba(255, 255, 255, 0.7) !important; }
+body.page-detail .sidebar-price-header p { color: rgba(255, 255, 255, 0.75) !important; }
+
+/* Price list + pickup boxes (inline-styled divs directly inside sidebar) */
+body.page-detail .tour-sidebar-card > div[style],
+body.page-detail .tour-sidebar-card > .btn,
+body.page-detail .tour-sidebar-card > a.btn {
+  margin-left: 1.25rem !important;
+  margin-right: 1.25rem !important;
+  width: auto;
+}
+body.page-detail .tour-sidebar-card > div[style] {
+  font-size: 0.86rem !important;
+  line-height: 1.7 !important;
+  color: var(--v2-text);
+}
+body.page-detail .tour-sidebar-card > div[style] strong[style] {
+  font-family: var(--font-heading);
+  font-size: 0.72rem !important;
+  letter-spacing: 0.18em;
+  color: #8c621b !important;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--v2-line);
+  margin-bottom: 0.5rem !important;
+}
+body.page-detail .tour-sidebar-card > div[style*="background"] {
+  background: var(--v2-ivory) !important;
+  border: 1px solid var(--v2-line);
+  border-radius: 14px !important;
+  padding: 0.95rem 1.05rem !important;
+}
+body.page-detail .tour-sidebar-card > .btn-lg { min-height: 50px; }
+body.page-detail .tour-sidebar-card > :last-child { margin-bottom: 1.4rem !important; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  body.page-detail .tour-slider { height: 380px; }
+}
+
+@media (max-width: 768px) {
+  body.page-detail .page-hero { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  body.page-detail .package-nav-card { margin-top: -1.75rem; padding: 1.1rem 1rem !important; }
+  body.page-detail .tour-detail-section { padding: 2.25rem 0 3.5rem; }
+  body.page-detail .tour-main-card { padding: 1.35rem; border-radius: 20px; }
+  body.page-detail .tour-specs-strip { grid-template-columns: repeat(2, 1fr); }
+  body.page-detail .tour-specs-strip .spec-item:nth-child(3)::before { display: none; }
+  body.page-detail .tour-slider { height: 280px; border-radius: 16px; }
+  body.page-detail .tour-description > div[style*="grid"] { grid-template-columns: 1fr !important; }
+  body.page-detail .tour-program-list { padding-left: 1.25rem; }
+  body.page-detail .program-step::before { left: calc(-1.25rem + 0.35rem - 5px); }
+}
