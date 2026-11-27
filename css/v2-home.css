@@ -1858,10 +1858,10 @@ body.page-detail .sidebar-price-header {
   border-bottom: 1px solid rgba(var(--v2-gold-rgb), 0.45);
 }
 body.page-detail .sidebar-price-header > span {
-  color: var(--v2-gold-soft);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  color: var(--v2-gold-soft) !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2em !important;
 }
 body.page-detail .sidebar-price-header h3 {
   font-family: var(--font-heading);
@@ -1870,12 +1870,10 @@ body.page-detail .sidebar-price-header h3 {
   color: #fff !important;
 }
 body.page-detail .sidebar-price-header h3 small { color: rgba(255, 255, 255, 0.7) !important; }
-body.page-detail .sidebar-price-header p { color: rgba(255, 255, 255, 0.75) !important; }
+body.page-detail .sidebar-price-header p { color: rgba(255, 255, 255, 0.82) !important; }
 
-/* Price list + pickup boxes (inline-styled divs directly inside sidebar) */
-body.page-detail .tour-sidebar-card > div[style],
-body.page-detail .tour-sidebar-card > .btn,
-body.page-detail .tour-sidebar-card > a.btn {
+/* Direct children inside sidebar (except the full-bleed header) */
+body.page-detail .tour-sidebar-card > *:not(.sidebar-price-header) {
   margin-left: 1.25rem !important;
   margin-right: 1.25rem !important;
   width: auto;
