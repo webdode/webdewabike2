@@ -754,7 +754,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!modalEl) {
       const m = IS_ID ? {
         closeAria: 'Tutup modal',
-        tag: 'FORMULIR PEMESANAN TUR PRIVAT',
+        tag: 'FORMULIR PEMESANAN TUR',
         title: 'Pesan Dewa Bike Tour',
         subtitle: 'Hitung total biaya secara instan lalu kirim detail pesanan Anda via WhatsApp atau Email.',
         labelPkg: 'Pilih Paket Tur',
@@ -830,7 +830,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnEmail: 'Konfirmasi via Email'
       } : {
         closeAria: 'Close modal',
-        tag: 'PRIVATE TOUR BOOKING FORM',
+        tag: 'TOURS BOOKING FORM',
         title: 'Book Dewa Bike Tour',
         subtitle: 'Calculate your total price instantly and forward your booking details via WhatsApp or Email.',
         labelPkg: 'Select Tour Package',
