@@ -4490,9 +4490,9 @@ ${data.name}`;
       });
     });
 
-    // Check URL hash on page load (e.g. #regular, #saving, #special)
+    // Check URL hash on page load (e.g. #regular, #saving, #special, #combo, #activities, #charter)
     const hash = window.location.hash.replace('#', '').toLowerCase();
-    if (hash === 'regular' || hash === 'saving' || hash === 'special') {
+    if (hash && Array.from(tabs).some(t => t.getAttribute('data-tab') === hash)) {
       setTab(hash, false);
     }
   };

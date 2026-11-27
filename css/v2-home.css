@@ -1244,7 +1244,8 @@ body.page-packages .packages-section {
   background-color: var(--v2-ivory) !important;
 }
 
-body.page-packages #sec-saving { background-color: #fff !important; }
+body.page-packages #sec-saving,
+body.page-packages #sec-activities { background-color: #fff !important; }
 
 body.page-packages .package-section-divider { display: none; }
 
@@ -1321,7 +1322,8 @@ body.page-packages .package-card:hover .package-img img { transform: scale(1.05)
 body.page-packages .package-badge,
 body.page-packages .package-badge.popular,
 body.page-packages .package-badge.nature,
-body.page-packages .package-badge.ebike {
+body.page-packages .package-badge.ebike,
+body.page-packages .package-badge.combo {
   background: rgba(255, 255, 255, 0.94) !important;
   color: var(--v2-forest) !important;
   font-family: var(--font-heading);
@@ -1454,6 +1456,54 @@ body.page-packages #sec-special .package-body > p[style] {
   font-size: 0.9rem !important;
   color: var(--v2-text) !important;
   margin: 0 0 1.1rem !important;
+}
+
+/* ---------- Car Charter Section (See All Tours) ---------- */
+body.page-packages .car-charter-section {
+  background-color: var(--v2-ivory) !important;
+  padding: 5rem 0 !important;
+}
+
+body.page-packages .car-charter-card {
+  background: var(--v2-forest);
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(var(--v2-gold-rgb), 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.06) 0%, transparent 40%);
+  border: 1px solid rgba(var(--v2-gold-rgb), 0.45);
+  border-radius: 26px;
+  padding: 3.5rem 2.5rem;
+  box-shadow: 0 30px 60px -30px rgba(var(--v2-forest-rgb), 0.65);
+}
+
+body.page-packages .car-charter-badge {
+  background: transparent;
+  color: var(--v2-gold-soft);
+  border: 1px solid rgba(var(--v2-gold-rgb), 0.55);
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  padding: 0.4rem 1rem;
+}
+
+body.page-packages .car-charter-card h2 {
+  font-family: var(--v2-serif);
+  font-weight: 700;
+  color: #fff;
+  margin: 1.1rem 0 0.85rem;
+}
+
+body.page-packages .car-charter-card p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+body.page-packages .car-charter-card .btn-primary {
+  background: linear-gradient(135deg, #c99a4a 0%, var(--v2-gold) 55%, #9c722e 100%);
+  color: #fff;
+  box-shadow: 0 14px 30px -12px rgba(var(--v2-gold-rgb), 0.8);
+}
+
+body.page-packages .car-charter-card .btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 18px 36px -12px rgba(var(--v2-gold-rgb), 0.9);
 }
 
 /* ---------- Responsive ---------- */
