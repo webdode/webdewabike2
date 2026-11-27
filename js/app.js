@@ -123,6 +123,26 @@ document.addEventListener('DOMContentLoaded', () => {
     updateStickyOffset();
     window.addEventListener('resize', updateStickyOffset, { passive: true });
 
+    const siteFooter = document.querySelector('.site-footer');
+    const updateStickyBarVisibility = (scrollY, isScrollingUp) => {
+      const footerRect = siteFooter ? siteFooter.getBoundingClientRect() : null;
+      const isAtFooter = footerRect ? footerRect.top < window.innerHeight : false;
+      const isAtTop = scrollY <= 120;
+
+      if (isAtTop || isAtFooter) {
+        document.body.classList.add('sticky-bar-hidden');
+        return;
+      }
+      if (isScrollingUp === true) {
+        document.body.classList.remove('sticky-bar-hidden');
+      } else if (isScrollingUp === false) {
+        document.body.classList.add('sticky-bar-hidden');
+      }
+    };
+
+    // Hide sticky bar on initial load until user scrolls up
+    document.body.classList.add('sticky-bar-hidden');
+
     const onScroll = () => {
       const scrollY = window.pageYOffset || 0;
       const threshold = topBar ? topBar.offsetHeight : 40;
@@ -152,6 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         consecutiveUp = 0;
         consecutiveDown = 0;
+        updateStickyBarVisibility(scrollY, null);
         return;
       }
 
@@ -159,6 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Scrolling DOWN
         consecutiveDown++;
         consecutiveUp = 0;
+        updateStickyBarVisibility(scrollY, false);
         if (consecutiveDown >= 3 && scrollY > 80 && !isHidden) {
           header.classList.add('header-hidden');
           document.body.classList.add('header-hidden-state');
@@ -168,6 +190,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Scrolling UP
         consecutiveUp++;
         consecutiveDown = 0;
+        if (consecutiveUp >= 2) {
+          updateStickyBarVisibility(scrollY, true);
+        } else {
+          updateStickyBarVisibility(scrollY, null);
+        }
 
         if ((scrollY <= 80 || consecutiveUp >= 2) && isHidden) {
           header.classList.remove('header-hidden');
@@ -178,6 +205,8 @@ document.addEventListener('DOMContentLoaded', () => {
             sidebarCard.scrollTo({ top: 0, behavior: 'smooth' });
           }
         }
+      } else {
+        updateStickyBarVisibility(scrollY, null);
       }
     };
 

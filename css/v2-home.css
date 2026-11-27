@@ -815,6 +815,13 @@ body.v2 .footer-bottom p { color: rgba(255, 255, 255, 0.55); }
 
 /* ---------- Floating / sticky ---------- */
 body.v2 .mobile-sticky-amount { color: var(--v2-forest); }
+body.v2.sticky-bar-hidden .mobile-sticky-bar {
+  transform: translate3d(0, calc(100% + 1.5rem), 0) !important;
+  -webkit-transform: translate3d(0, calc(100% + 1.5rem), 0) !important;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.6, 1) !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
 
 /* ==========================================================================
    INNER PAGES — GLOBAL V2 THEME
