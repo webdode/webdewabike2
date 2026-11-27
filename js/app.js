@@ -9,6 +9,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const USD_RATE = 15500; // 1 USD ~ 15,500 IDR for estimation
   const IS_ID = document.documentElement.lang === 'id' || /(?:^|\/)id(?:\/|$)/.test(window.location.pathname);
 
+  // GitHub Pages subpath support (/webdewabike2/)
+  if (window.location.hostname.endsWith('.github.io') && /^\/webdewabike2(?:\/|$)/.test(window.location.pathname)) {
+    const ghSubpath = '/webdewabike2';
+    const rewriteGhLink = (link) => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('/') || href.startsWith('//') || href.startsWith(ghSubpath + '/') || href === ghSubpath) return;
+      link.setAttribute('href', ghSubpath + href);
+    };
+    document.querySelectorAll('a[href^="/"]').forEach(rewriteGhLink);
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="/"]');
+      if (link) rewriteGhLink(link);
+    }, true);
+  }
+
   // Package Data Dictionary for Quick Price Lookup
   const packageData = {
     'Kintamani Downhill': {
@@ -3988,18 +4003,6 @@ ${data.name}`;
     }
   } catch (err) {
     // Graceful fallback
-  }
-
-  /* -------------------------------------------------------------
-   * 11C. GITHUB PAGES SUBPATH SUPPORT (/webdewabike2/)
-   * ------------------------------------------------------------- */
-  if (window.location.hostname.endsWith('.github.io') && /^\/webdewabike2(?:\/|$)/.test(window.location.pathname)) {
-    const ghSubpath = '/webdewabike2';
-    document.querySelectorAll('a[href^="/"]').forEach((link) => {
-      const href = link.getAttribute('href');
-      if (!href || href.startsWith('//') || href.startsWith(ghSubpath + '/') || href === ghSubpath) return;
-      link.setAttribute('href', ghSubpath + href);
-    });
   }
 
   /* -------------------------------------------------------------
