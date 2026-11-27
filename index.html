@@ -30,8 +30,8 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet"></noscript>
   
   <!-- Preload Critical LCP Hero Image -->
   <link rel="preload" as="image" href="images/hero-bg-mobile.avif" type="image/avif" media="(max-width: 768px)" fetchpriority="high">
@@ -43,6 +43,7 @@
   <link rel="icon" type="image/png" sizes="180x180" href="/images/logo.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/logo.png?v=3">
 <link rel="stylesheet" href="css/style.min.css?v=176">
+  <link rel="stylesheet" href="css/v2-home.css?v=1">
   <link rel="canonical" href="https://www.dewabike.com/">
   <link rel="alternate" hreflang="en" href="https://www.dewabike.com/">
   <link rel="alternate" hreflang="id" href="https://www.dewabike.com/id/">
@@ -191,7 +192,7 @@
   }
   </script>
 </head>
-<body>
+<body class="v2">
 
   <!-- Top Announcement Bar -->
   <div class="top-announcement">
@@ -302,6 +303,7 @@
     <div class="container hero-container">
       <div class="hero-content">
         <div class="hero-text-block">
+          <span class="v2-hero-eyebrow">Ubud &middot; Kintamani &middot; Bali</span>
           <h1 class="hero-title">
             DEWA BIKE TOUR
             <span class="hero-subtitle-line">Ubud Private Cycling &amp; Kintamani Downhill Bali</span>
@@ -328,6 +330,17 @@
           <span class="hero-trust-pill"><span class="trust-icon">💬</span> <span>WhatsApp 24/7</span></span>
         </div>
       </div>
+    </div>
+    <a href="#about" class="v2-scroll-cue" aria-label="Scroll to discover"><span></span></a>
+  </section>
+
+  <!-- V2: Stats Strip -->
+  <section class="v2-stats" aria-label="Dewa Bike Tour highlights">
+    <div class="container v2-stats-grid">
+      <div class="v2-stat"><strong>5.0<em>★</em></strong><span>Google Rating</span></div>
+      <div class="v2-stat"><strong>150+</strong><span>Guest Reviews</span></div>
+      <div class="v2-stat"><strong>100%</strong><span>Private Tours</span></div>
+      <div class="v2-stat"><strong>18 km</strong><span>Scenic Downhill</span></div>
     </div>
   </section>
 
@@ -386,13 +399,13 @@
           <strong>We can also combine both routes into a single extended trip of up to 40 km.</strong>
         </div>
 
-        <div class="f-bullet" style="border-color: #bbf7d0; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); margin-bottom: 1.5rem;">
+        <div class="f-bullet v2-ebike-box">
           <div class="f-bullet-icon">⚡</div>
           <div>
             <strong>Effortless Option: Ubud E-Bike Tour (Electric Pedal-Assist)</strong>
             <ul class="tour-bullets">
               <li>Prefer zero strain on Ubud's countryside hills?</li>
-              <li>Our electric pedal-assist E-Bikes let you glide smoothly through 12 km of rice fields and villages without breaking a sweat (min. height 135 cm). <a href="/bike-tours/regular-packages/e-bike-ubud-rice" style="color: #105b38; font-weight: 700; text-decoration: underline;">Explore E-Bike Regular Tour &rsaquo;</a> or <a href="/bike-tours/saving-packages/e-bike-ubud-rice-fields" style="color: #105b38; font-weight: 700; text-decoration: underline;">E-Bike Saving Package &rsaquo;</a>.</li>
+              <li>Our electric pedal-assist E-Bikes let you glide smoothly through 12 km of rice fields and villages without breaking a sweat (min. height 135 cm). <a href="/bike-tours/regular-packages/e-bike-ubud-rice" class="v2-inline-link">Explore E-Bike Regular Tour &rsaquo;</a> or <a href="/bike-tours/saving-packages/e-bike-ubud-rice-fields" class="v2-inline-link">E-Bike Saving Package &rsaquo;</a>.</li>
             </ul>
           </div>
         </div>
@@ -413,18 +426,18 @@
           <span class="pill-badge">Package Options</span>
           <h3>Unsure Which Package to Choose: Regular vs Saving?</h3>
           <p>We provide two flexible package options tailored to your travel style, schedule, and budget in Bali.</p>
-          <div class="domestic-promo-box" style="background: #ffffff; border: 1.5px solid #86efac; border-radius: 14px; padding: 0.95rem 1.1rem; margin-top: 1.35rem; box-shadow: 0 4px 14px rgba(16, 91, 56, 0.08);">
-            <div style="display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.35rem;">
-              <span style="font-size: 1.15rem; line-height: 1;">🏷️</span>
-              <strong style="color: #166534; font-size: 0.95rem; font-weight: 700;">Special Rate for KTP &amp; KITAS Holders</strong>
+          <div class="domestic-promo-box v2-promo">
+            <div class="v2-promo-head">
+              <span class="v2-promo-icon">🏷️</span>
+              <strong>Special Rate for KTP &amp; KITAS Holders</strong>
             </div>
-            <p style="margin: 0 0 0.5rem; font-size: 0.88rem; line-height: 1.5; color: #14532d;">
+            <p class="v2-promo-text">
               Special discounted prices are available for Indonesian citizens (KTP) and KITAS holders.
             </p>
-            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem;">
-              <a href="https://wa.me/6281339545689?text=Hello%20Dewa%20Bike%20Tour,%20I%20have%20an%20Indonesian%20KTP/KITAS%20and%20would%20like%20to%20inquire%20about%20special%20rates" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; font-size: 0.86rem; font-weight: 700; color: #047857; text-decoration: underline;">Chat WhatsApp for Deals &rsaquo;</a>
-              <span style="font-size: 0.82rem; color: #166534; font-weight: 500;">or</span>
-              <a href="mailto:dewabiketour@gmail.com?subject=Special%20Rate%20Inquiry%20for%20KTP%20and%20KITAS%20Holders" style="display: inline-flex; align-items: center; font-size: 0.86rem; font-weight: 700; color: #047857; text-decoration: underline;">Email &rsaquo;</a>
+            <div class="v2-promo-links">
+              <a href="https://wa.me/6281339545689?text=Hello%20Dewa%20Bike%20Tour,%20I%20have%20an%20Indonesian%20KTP/KITAS%20and%20would%20like%20to%20inquire%20about%20special%20rates" target="_blank" rel="noopener">Chat WhatsApp for Deals &rsaquo;</a>
+              <span>or</span>
+              <a href="mailto:dewabiketour@gmail.com?subject=Special%20Rate%20Inquiry%20for%20KTP%20and%20KITAS%20Holders">Email &rsaquo;</a>
             </div>
           </div>
         </div>
@@ -575,8 +588,8 @@
         </div>
       </div>
 
-      <div style="text-align: center; margin-top: 2.5rem;">
-        <a href="/gallery" class="btn btn-outline" style="border-radius: 9999px; padding: 0.75rem 2rem; font-weight: 700;">
+      <div class="v2-gallery-cta">
+        <a href="/gallery" class="btn btn-outline">
           View All Photos in Gallery &rarr;
         </a>
       </div>
