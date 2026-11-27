@@ -3991,6 +3991,18 @@ ${data.name}`;
   }
 
   /* -------------------------------------------------------------
+   * 11C. GITHUB PAGES SUBPATH SUPPORT (/webdewabike2/)
+   * ------------------------------------------------------------- */
+  if (window.location.hostname.endsWith('.github.io') && /^\/webdewabike2(?:\/|$)/.test(window.location.pathname)) {
+    const ghSubpath = '/webdewabike2';
+    document.querySelectorAll('a[href^="/"]').forEach((link) => {
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('//') || href.startsWith(ghSubpath + '/') || href === ghSubpath) return;
+      link.setAttribute('href', ghSubpath + href);
+    });
+  }
+
+  /* -------------------------------------------------------------
    * 12. FAIL-SAFE LINK CLICK HANDLER FOR OFFLINE / LOCAL PREVIEWS
    * ------------------------------------------------------------- */
   if (window.location.protocol === 'file:') {
